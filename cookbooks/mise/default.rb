@@ -78,6 +78,7 @@ end
 template "#{ENV['HOME']}/.config/mise/config.toml" do
     source mise_config_erb
     owner node[:user]
+    group node[:group] if node[:group]
     mode '0644'
 end
 

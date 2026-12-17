@@ -6,6 +6,7 @@ if run_command('test -d /etc/systemd', error: false).exit_status == 0
   ].each do |dir|
     directory dir do
       owner node[:user] if node[:user]
+      group node[:group] if node[:group]
     end
   end
 end
@@ -50,6 +51,7 @@ end
 template "#{ENV['HOME']}/.claude/settings.json" do
   source claude_settings_erb
   owner node[:user] if node[:user]
+  group node[:group] if node[:group]
   mode '0644'
 end
 
@@ -94,6 +96,7 @@ end
 template "#{codex_home}/AGENTS.md" do
   source codex_agents_erb
   owner node[:user] if node[:user]
+  group node[:group] if node[:group]
   mode '0644'
 end
 
@@ -105,6 +108,7 @@ end
 template "#{codex_home}/config.toml" do
   source codex_config_erb
   owner node[:user] if node[:user]
+  group node[:group] if node[:group]
   mode '0600'
 end
 
@@ -119,6 +123,7 @@ end
 template "#{ENV['HOME']}/.mcp.json" do
   source mcp_erb
   owner node[:user] if node[:user]
+  group node[:group] if node[:group]
   mode '0600'
 end
 

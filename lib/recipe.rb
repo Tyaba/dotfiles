@@ -20,9 +20,20 @@ end
 if ENV['DOTFILES_ROLE'] == 'devcontainer'
   node.reverse_merge!(user: nil, group: nil)
 else
+  # Resolve the group as a numeric GID. On managed Macs the user's primary
+  # group can have no name (`id -gn` prints the number), and when a resource
+  # sets only `owner`, mitamae reuses the existing file's group *name*, which
+  # stat reports as `UNKNOWN`, so `chown user:UNKNOWN` fails. Passing the
+  # numeric GID explicitly avoids that lookup.
+  dotfiles_user = ENV['SUDO_USER'] || ENV['USER']
+  dotfiles_group = ENV['GROUP']
+  if dotfiles_group.nil? || dotfiles_group.empty?
+    gid = run_command("id -g #{dotfiles_user}", error: false).stdout.strip
+    dotfiles_group = gid.empty? ? nil : gid
+  end
   node.reverse_merge!(
-    user: ENV['SUDO_USER'] || ENV['USER'],
-    group: ENV['GROUP']
+    user: dotfiles_user,
+    group: dotfiles_group
   )
 end
 case node[:platform]
