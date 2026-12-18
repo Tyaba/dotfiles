@@ -26,6 +26,10 @@ include_cookbook 'htop'
 include_cookbook 'karabiner-elements'
 include_cookbook 'ghostty'
 dotfile '.config/ghostty'
+# 時間制限つきの pmset disablesleep (戻し忘れ防止)
+link "#{ENV['HOME']}/.local/bin/nosleep" do
+  to File.expand_path('../../../config/nosleep/nosleep.sh', __FILE__)
+end
 # 依存元
 include_cookbook 'basic'
 include_cookbook 'rust'

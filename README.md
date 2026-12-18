@@ -188,6 +188,31 @@ flowchart TD
     F --> G[Run mise install for configured tools]
 ```
 
+### Timed sleep disabling on macOS (`nosleep`)
+
+`roles/darwin/default.rb` links `config/nosleep/nosleep.sh` as
+`~/.local/bin/nosleep`. It sets `pmset disablesleep 1` for a limited time so
+that the setting is not left on by accident.
+
+```bash
+nosleep 3      # disable sleep for 3 hours (decimals such as 0.5 work)
+nosleep        # show the current state and the deadline
+nosleep off    # re-enable sleep now
+```
+
+Running `nosleep <hours>` again replaces the deadline. The deadline is kept by
+a root LaunchDaemon, so it survives closing the terminal and rebooting.
+
+```mermaid
+flowchart TD
+    A[nosleep hours] --> B[Register LaunchDaemon com.tyaba.nosleep with the deadline]
+    B --> C[pmset -a disablesleep 1]
+    C --> D{Deadline passed? Checked every 60 s and at boot}
+    D -->|no| D
+    D -->|yes| E[pmset -a disablesleep 0]
+    E --> F[LaunchDaemon removes itself]
+```
+
 ## Coding Agents
 
 ### Configuration Structure
