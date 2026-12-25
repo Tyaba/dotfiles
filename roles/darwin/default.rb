@@ -21,6 +21,7 @@ include_cookbook 'linear'
 include_cookbook 'aqua-voice'
 include_cookbook 'chatgpt'
 include_cookbook 'visual-studio-code'
+include_cookbook 'claude-duet'
 ## 状況把握
 include_cookbook 'htop'
 include_cookbook 'karabiner-elements'
